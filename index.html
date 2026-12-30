@@ -600,7 +600,7 @@ function showTab(id, el) {
   <div class="tab" onclick="showTab('core',this)">Core</div>
   <div class="tab" onclick="showTab('semana',this)">Programação</div>
   <div class="tab" onclick="showTab('compras',this)">Lista de Compras</div>
-  <div class="tab" onclick="showTab('corrida',this)">🏃 Corrida</div>
+  <div class="tab" onclick="showTab('corrida',this)">Corrida</div>
   <div class="tab" onclick="showTab('historico',this)">Histórico</div>
   <div class="tab" onclick="showTab('graficos',this)">📊 Gráficos</div>
   <div class="tab" onclick="showTab('prboard',this)">🏆 PRs</div>
@@ -2488,7 +2488,7 @@ function showTab(id, el) {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
         <label style="font-size:.68rem;color:#6b7280">Data<input type="date" id="cr-data" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label>
         <label style="font-size:.68rem;color:#6b7280">Sessão<select id="cr-sessao" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></select></label>
-        <label style="font-size:.68rem;color:#6b7280">Tempo (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-min" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Distância (km)<input type="number" step="any" min="0" inputmode="decimal" id="cr-km" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">FC média<input type="number" step="any" min="0" inputmode="decimal" id="cr-fcm" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">FC máx.<input type="number" step="any" min="0" inputmode="decimal" id="cr-fcx" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Kcal ativas<input type="number" step="any" min="0" inputmode="decimal" id="cr-kcal" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Esforço (1-10)<input type="number" step="any" min="0" inputmode="decimal" id="cr-pse" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Leve (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-z1" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Intensivo (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-z2" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Aeróbico (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-z3" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Anaeróbico (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-z4" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">VO2 máx. (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-z5" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label>
+        <div style="grid-column:1/-1;font-size:.68rem;color:#6b7280">Tempo total<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem"><input type="number" step="1" min="0" inputmode="numeric" id="cr-th" placeholder="h" aria-label="h" oninput="ritmoCorrida()" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="1" min="0" inputmode="numeric" id="cr-tm" placeholder="min" aria-label="min" oninput="ritmoCorrida()" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="1" min="0" inputmode="numeric" id="cr-ts" placeholder="s" aria-label="s" oninput="ritmoCorrida()" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></div></div><div style="grid-column:1/-1;font-size:.68rem;color:#6b7280">Distância<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem"><input type="number" step="1" min="0" inputmode="numeric" id="cr-dk" placeholder="km" aria-label="km" oninput="ritmoCorrida()" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="1" min="0" inputmode="numeric" id="cr-dm" placeholder="metros" aria-label="metros" oninput="ritmoCorrida()" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></div></div><div id="cr-ritmo" style="grid-column:1/-1;font-size:.75rem;color:#0369a1;font-weight:700">Ritmo médio: —</div><label style="font-size:.68rem;color:#6b7280">FC média<input type="number" step="any" min="0" inputmode="decimal" id="cr-fcm" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">FC máx.<input type="number" step="any" min="0" inputmode="decimal" id="cr-fcx" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Kcal ativas<input type="number" step="any" min="0" inputmode="decimal" id="cr-kcal" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Esforço (1-10)<input type="number" step="any" min="0" inputmode="decimal" id="cr-pse" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><div style="font-size:.68rem;color:#6b7280">Leve<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem"><input type="number" step="1" min="0" inputmode="numeric" id="cr-z1m" placeholder="min" aria-label="min" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="1" min="0" inputmode="numeric" id="cr-z1s" placeholder="s" aria-label="s" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></div></div><div style="font-size:.68rem;color:#6b7280">Intensivo<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem"><input type="number" step="1" min="0" inputmode="numeric" id="cr-z2m" placeholder="min" aria-label="min" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="1" min="0" inputmode="numeric" id="cr-z2s" placeholder="s" aria-label="s" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></div></div><div style="font-size:.68rem;color:#6b7280">Aeróbico<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem"><input type="number" step="1" min="0" inputmode="numeric" id="cr-z3m" placeholder="min" aria-label="min" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="1" min="0" inputmode="numeric" id="cr-z3s" placeholder="s" aria-label="s" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></div></div><div style="font-size:.68rem;color:#6b7280">Anaeróbico<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem"><input type="number" step="1" min="0" inputmode="numeric" id="cr-z4m" placeholder="min" aria-label="min" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="1" min="0" inputmode="numeric" id="cr-z4s" placeholder="s" aria-label="s" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></div></div><div style="font-size:.68rem;color:#6b7280">VO2 máx.<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem"><input type="number" step="1" min="0" inputmode="numeric" id="cr-z5m" placeholder="min" aria-label="min" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="1" min="0" inputmode="numeric" id="cr-z5s" placeholder="s" aria-label="s" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></div></div>
       </div>
       <label style="font-size:.68rem;color:#6b7280;display:block;margin:.5rem 0">Observações<textarea id="cr-obs" rows="3" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></textarea></label>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn" onclick="salvarTreinoCorrida()">Salvar treino</button><button class="btn btn-sm" onclick="limparFormCorrida()">Limpar</button></div>
@@ -2498,9 +2498,15 @@ function showTab(id, el) {
     <div class="card"><div class="card-title">Plano · toque para lançar</div><div id="cr-plano"></div></div>
     <div class="card"><div class="card-title">Diário</div><div id="cr-diario"></div></div>
     <div class="card"><div class="card-title">Testes · 04/01 x 29/01</div>
-      <div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;font-size:.65rem;color:#6b7280"><span></span><span>Inicial</span><span>Final</span><span style="text-align:right">Dif.</span></div>
-      <div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC no fim de 4 min a 8,6</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fc86" onchange="salvarTesteCorrida('inicial','fc86',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fc86" onchange="salvarTesteCorrida('final','fc86',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fc86" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC no fim de 4 min a 10</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fc10" onchange="salvarTesteCorrida('inicial','fc10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fc10" onchange="salvarTesteCorrida('final','fc10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fc10" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>Esforço a 10 km/h</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-pse10" onchange="salvarTesteCorrida('inicial','pse10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-pse10" onchange="salvarTesteCorrida('final','pse10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-pse10" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>Tempo nos 3 km (min decimais)</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-t3k" onchange="salvarTesteCorrida('inicial','t3k',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-t3k" onchange="salvarTesteCorrida('final','t3k',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-t3k" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC média nos 3 km</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fc3k" onchange="salvarTesteCorrida('inicial','fc3k',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fc3k" onchange="salvarTesteCorrida('final','fc3k',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fc3k" style="text-align:right">—</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 84px 84px 42px;gap:.35rem;font-size:.65rem;color:#6b7280"><span></span><span>Inicial</span><span>Final</span><span style="text-align:right">Dif.</span></div>
+      <div style="display:grid;grid-template-columns:1fr 84px 84px 42px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC no fim de 4 min a 8,6</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fc86" onchange="salvarTesteCorrida('inicial','fc86',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fc86" onchange="salvarTesteCorrida('final','fc86',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fc86" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 84px 84px 42px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC no fim de 4 min a 10</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fc10" onchange="salvarTesteCorrida('inicial','fc10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fc10" onchange="salvarTesteCorrida('final','fc10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fc10" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 84px 84px 42px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>Esforço a 10 km/h</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-pse10" onchange="salvarTesteCorrida('inicial','pse10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-pse10" onchange="salvarTesteCorrida('final','pse10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-pse10" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 84px 84px 42px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>Tempo nos 3 km</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px"><input type="number" step="1" min="0" inputmode="numeric" id="cr-t-inicial-t3km" placeholder="min" aria-label="min" onchange="salvarTempoTeste('inicial')" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem .2rem;font-size:.85rem;color:#0f172a"><input type="number" step="1" min="0" inputmode="numeric" id="cr-t-inicial-t3ks" placeholder="s" aria-label="s" onchange="salvarTempoTeste('inicial')" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem .2rem;font-size:.85rem;color:#0f172a"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px"><input type="number" step="1" min="0" inputmode="numeric" id="cr-t-final-t3km" placeholder="min" aria-label="min" onchange="salvarTempoTeste('final')" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem .2rem;font-size:.85rem;color:#0f172a"><input type="number" step="1" min="0" inputmode="numeric" id="cr-t-final-t3ks" placeholder="s" aria-label="s" onchange="salvarTempoTeste('final')" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem .2rem;font-size:.85rem;color:#0f172a"></div><strong id="cr-d-t3k" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 84px 84px 42px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC média nos 3 km</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fc3k" onchange="salvarTesteCorrida('inicial','fc3k',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fc3k" onchange="salvarTesteCorrida('final','fc3k',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fc3k" style="text-align:right">—</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 84px 84px 42px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC ao terminar os 3 km</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fcfim" onchange="salvarTesteCorrida('inicial','fcfim',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fcfim" onchange="salvarTesteCorrida('final','fcfim',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fcfim" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 84px 84px 42px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC 1 min depois (a 5 km/h)</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fc1m" onchange="salvarTesteCorrida('inicial','fc1m',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fc1m" onchange="salvarTesteCorrida('final','fc1m',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fc1m" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 84px 84px 42px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>Queda da FC em 1 min</span><strong id="cr-q-inicial">—</strong><strong id="cr-q-final">—</strong><strong id="cr-d-rec" style="text-align:right">—</strong></div>
       <div style="font-size:.68rem;color:#6b7280">Metas do plano: FC −5 bpm, esforço −1 ponto, 3 km −3%.</div>
+    </div>
+    <div class="card"><div class="card-title">FC de repouso · ao acordar, 1x por semana</div>
+      <div style="display:grid;grid-template-columns:1fr 90px auto;gap:.35rem;align-items:center"><input type="date" id="cr-rep-data" aria-label="Data" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" min="0" inputmode="numeric" id="cr-rep-fc" placeholder="bpm" aria-label="bpm" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><button class="btn btn-sm" onclick="salvarRepousoCorrida()">Salvar</button></div>
+      <div id="cr-rep-status" style="font-size:.75rem;margin-top:.4rem;color:#374151"></div>
+      <div id="cr-rep-lista"></div>
     </div>
     <div class="card"><div class="card-title">Comparar com o Claude</div>
       <button class="btn" onclick="copiarRelatorioCorrida()">📋 Copiar relatório</button>
@@ -3919,7 +3925,7 @@ initPesoDisplay();
 // ══ CORRIDA NA ESTEIRA ══
 (function(){
 var PLANO = [
- ['S1','2027-01-04','TESTE inicial','5 min a 8 km/h; 4 min a 8,6; 4 min a 10 (anotar FC no fim de cada); 3 min andando; 3 km no menor tempo com ritmo constante; 5 min leve','8-9 no 3 km','livre no 3 km',37,5.6],
+ ['S1','2027-01-04','TESTE inicial','5 min a 8 km/h; 4 min a 8,6; 4 min a 10 (anotar FC no fim de cada); 3 min andando; 3 km no menor tempo com ritmo constante; anotar a FC ao terminar e 1 min depois, andando a 5; 5 min leve','8-9 no 3 km','livre no 3 km',37,5.6],
  ['S2','2027-01-06','Base leve','5 min a 8; 5x (4 min a 8,5 + 2 min andando a 5 com 6%); 5 min leve','3-4','115-145',40,4.9],
  ['S3','2027-01-08','Subidas','5 min a 8; 4x (400 m andando a 5 com 12% + 400 m a 9,5); 5 min leve','5-6','130-160',39,4.3],
  ['S4','2027-01-11','Intervalado','10 min a 8,5; 5x 3 min a 11 (rec. 2 min a 5,5); 5 min leve','7','160-170 nos tiros',38,5.3],
@@ -3934,7 +3940,18 @@ var PLANO = [
 ];
 var BASE = { t1:{data:'2026-12-29',sessao:'T1',min:44.33,km:5.81,fcm:140,fcx:164,kcal:529,pse:7,z1:2.33,z2:13.87,z3:13.12,z4:14.37,z5:0,
  obs:"Aquec. 3 min 8,6 + 1 min 10 + 1 min 12. Tiros 50s/10s: 5x10, 4x11, 3x12, 2x13 km/h. 3x (400 m andando 12% + 400 m a 10). 3 min leve. Mais difícil: a progressão; resto tranquilo. 618 kcal totais; ritmo médio 7'37\"; 5 km em 38:23; cadência 122; 5421 passos."} };
-var CAMPOS = ['min','km','fcm','fcx','kcal','pse','z1','z2','z3','z4','z5'];
+var CAMPOS = ['fcm','fcx','kcal','pse'];
+var ZONAS = ['z1','z2','z3','z4','z5'];
+// Armazenamento continua em minutos (min, z1..z5, t3k) e km; a tela converte.
+function seg(min){ return Math.round(min*60); }
+function dois(n){ return (n<10?'0':'')+n; }
+function tempo(min){ var t = seg(min), h = Math.floor(t/3600), m = Math.floor(t%3600/60); return (h ? h+':'+dois(m) : m)+':'+dois(t%60); }
+function ritmo(min,km){ if (!(min>0) || !(km>0)) return ''; var t = Math.floor(seg(min)/km); return Math.floor(t/60)+':'+dois(t%60)+'/km'; }
+function ler(ids, pesos){ var tem = false, total = 0; ids.forEach(function(id,i){ var v = el(id).value; if (v !== '') { tem = true; total += parseFloat(v)*pesos[i]; } }); return tem ? total : null; }
+function lerTempo(){ var t = ler(['cr-th','cr-tm','cr-ts'],[3600,60,1]); return t == null ? null : t/60; }
+function lerDist(){ var m = ler(['cr-dk','cr-dm'],[1000,1]); return m == null ? null : Math.round(m)/1000; }
+function mpb(r){ return (r.km>0 && r.min>0 && r.fcm>0) ? (r.km*1000/(r.fcm*r.min)).toFixed(2).replace('.',',')+' m/batimento' : ''; }
+window.ritmoCorrida = function(){ el('cr-ritmo').textContent = 'Ritmo médio: ' + (ritmo(lerTempo(), lerDist()) || '—'); };
 var editando = null;
 function el(id){ return document.getElementById(id); }
 function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -3952,17 +3969,24 @@ function hoje(){ var d = new Date(); return new Date(d.getTime() - d.getTimezone
 function nomeSessao(s){ if (s==='T1') return 'Treino 1'; var p = PLANO.find(function(x){return x[0]===s;}); return p ? p[0]+' · '+p[2] : 'Treino livre'; }
 function status(msg, cor){ el('cr-status').textContent = msg; el('cr-status').style.color = cor || '#374151'; }
 function resumo(r){
-  var rot = {min:' min',km:' km',fcm:' FC méd',fcx:' FC máx',kcal:' kcal',pse:'/10 esforço'};
-  return Object.keys(rot).filter(function(k){return r[k]!=null;}).map(function(k){return r[k]+rot[k];}).join(' · ');
+  var base = [];
+  if (r.min != null) base.push(tempo(r.min));
+  if (r.km != null) base.push(r.km.toFixed(3).replace('.',',')+' km');
+  if (ritmo(r.min,r.km)) base.push('ritmo '+ritmo(r.min,r.km));
+  if (mpb(r)) base.push(mpb(r));
+  var rot = {fcm:' FC méd',fcx:' FC máx',kcal:' kcal',pse:'/10 esforço'};
+  return base.concat(Object.keys(rot).filter(function(k){return r[k]!=null;}).map(function(k){return r[k]+rot[k];})).join(' · ');
 }
 function zonas(r){
   var nomes = ['Leve','Int.','Aer.','Anaer.','VO2'];
-  return ['z1','z2','z3','z4','z5'].map(function(k,i){ return r[k]!=null ? nomes[i]+' '+r[k] : null; }).filter(Boolean).join(' · ');
+  return ['z1','z2','z3','z4','z5'].map(function(k,i){ return r[k]!=null ? nomes[i]+' '+tempo(r[k]) : null; }).filter(Boolean).join(' · ');
 }
 
 window.limparFormCorrida = function(){
   editando = null;
-  CAMPOS.concat(['obs']).forEach(function(k){ el('cr-'+k).value = ''; });
+  CAMPOS.concat(['obs','th','tm','ts','dk','dm']).forEach(function(k){ el('cr-'+k).value = ''; });
+  ZONAS.forEach(function(k){ el('cr-'+k+'m').value = ''; el('cr-'+k+'s').value = ''; });
+  ritmoCorrida();
   el('cr-data').value = hoje(); el('cr-sessao').value = 'livre'; status('');
 };
 window.lancarSessaoCorrida = function(s){
@@ -3973,6 +3997,10 @@ window.salvarTreinoCorrida = function(){
   var r = { data: el('cr-data').value, sessao: el('cr-sessao').value, obs: el('cr-obs').value.trim() };
   if (!r.data) { status('Informe a data.', '#dc2626'); return; }
   CAMPOS.forEach(function(k){ var v = el('cr-'+k).value; if (v !== '') r[k] = parseFloat(v); });
+  var dur = lerTempo(), dist = lerDist();
+  if (dur != null) r.min = dur;
+  if (dist != null) r.km = dist;
+  ZONAS.forEach(function(k){ var z = ler(['cr-'+k+'m','cr-'+k+'s'],[60,1]); if (z != null) r[k] = z/60; });
   if (r.min == null && r.km == null) { status('Informe ao menos o tempo ou a distância.', '#dc2626'); return; }
   if (r.pse != null && (r.pse < 1 || r.pse > 10)) { status('O esforço vai de 1 a 10.', '#dc2626'); return; }
   if (!window.fbCorridaSet) { status('Sem conexão com o Firebase. Recarregue com internet antes de salvar.', '#dc2626'); return; }
@@ -3991,6 +4019,10 @@ window.editarTreinoCorrida = function(id){
   var r = diario().find(function(x){return x.id===id;}); if (!r) return;
   limparFormCorrida(); editando = id;
   CAMPOS.forEach(function(k){ if (r[k]!=null) el('cr-'+k).value = r[k]; });
+  if (r.min != null) { var t = seg(r.min); el('cr-th').value = Math.floor(t/3600); el('cr-tm').value = Math.floor(t%3600/60); el('cr-ts').value = t%60; }
+  if (r.km != null) { var m = Math.round(r.km*1000); el('cr-dk').value = Math.floor(m/1000); el('cr-dm').value = m%1000; }
+  ZONAS.forEach(function(k){ if (r[k]!=null) { var z = seg(r[k]); el('cr-'+k+'m').value = Math.floor(z/60); el('cr-'+k+'s').value = z%60; } });
+  ritmoCorrida();
   el('cr-data').value = r.data; el('cr-sessao').value = r.sessao; el('cr-obs').value = r.obs || '';
   status('Editando o treino de ' + br(r.data) + '.');
   el('cr-form').scrollIntoView({behavior:'smooth'});
@@ -4005,6 +4037,24 @@ window.salvarTesteCorrida = function(quando, campo, valor){
   var caminho = 'testes/' + quando + '/' + campo;
   (valor === '' ? window.fbCorridaRemove(caminho) : window.fbCorridaSet(caminho, parseFloat(valor)))
     .catch(function(e){ alert('Erro ao salvar teste: ' + e.message); });
+};
+window.salvarTempoTeste = function(quando){
+  var t = ler(['cr-t-'+quando+'-t3km','cr-t-'+quando+'-t3ks'],[60,1]);
+  salvarTesteCorrida(quando, 't3k', t == null ? '' : t/60);
+};
+function queda(o){ return (o && o.fcfim!=null && o.fc1m!=null) ? o.fcfim-o.fc1m : null; }
+function repouso(){ var r = nuvem().repouso || {}; return Object.keys(r).sort().reverse().map(function(d){ return {data:d, fc:r[d]}; }); }
+window.salvarRepousoCorrida = function(){
+  var d = el('cr-rep-data').value, v = parseInt(el('cr-rep-fc').value, 10), st = el('cr-rep-status');
+  if (!d || !(v>0)) { st.textContent = 'Informe a data e os batimentos.'; return; }
+  if (!window.fbCorridaSet) { st.textContent = 'Sem conexão com o Firebase.'; return; }
+  st.textContent = 'Enviando... aguarde a confirmação.';
+  window.fbCorridaSet('repouso/' + d, v).then(function(){ st.textContent = '✅ Salvo no Firebase.'; el('cr-rep-fc').value = ''; })
+    .catch(function(e){ st.textContent = '⚠️ Erro ao salvar: ' + e.message; });
+};
+window.apagarRepousoCorrida = function(d){
+  if (!window.fbCorridaRemove || !confirm('Apagar a medição de ' + br(d) + '?')) return;
+  window.fbCorridaRemove('repouso/' + d).catch(function(e){ alert('Erro ao apagar: ' + e.message); });
 };
 window.renderCorrida = function(){
   if (!el('cr-plano')) return;
@@ -4022,16 +4072,35 @@ window.renderCorrida = function(){
       '<button onclick="apagarTreinoCorrida(\'' + esc(r.id) + '\')" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:.72rem">Apagar</button></div>';
   }).join('') : '<div style="font-size:.8rem;color:#6b7280">Sem treinos.</div>';
   var t = nuvem().testes || {}, a = t.inicial || {}, b = t.final || {};
-  ['fc86','fc10','pse10','t3k','fc3k'].forEach(function(k){
+  ['fc86','fc10','pse10','fc3k','fcfim','fc1m'].forEach(function(k){
     [['inicial',a],['final',b]].forEach(function(q){ var i = el('cr-t-'+q[0]+'-'+k); if (document.activeElement !== i) i.value = q[1][k] != null ? q[1][k] : ''; });
     el('cr-d-'+k).textContent = (a[k]!=null && b[k]!=null) ? String(Math.round((b[k]-a[k])*100)/100) : '—';
   });
+  [['inicial',a],['final',b]].forEach(function(q){
+    var im = el('cr-t-'+q[0]+'-t3km'), is = el('cr-t-'+q[0]+'-t3ks');
+    if (document.activeElement === im || document.activeElement === is) return;
+    var v = q[1].t3k; im.value = v != null ? Math.floor(seg(v)/60) : ''; is.value = v != null ? seg(v)%60 : '';
+  });
+  var qa = queda(a), qb = queda(b);
+  el('cr-q-inicial').textContent = qa != null ? qa : '—';
+  el('cr-q-final').textContent = qb != null ? qb : '—';
+  el('cr-d-rec').textContent = (qa!=null && qb!=null) ? String(qb-qa) : '—';
+  el('cr-rep-lista').innerHTML = repouso().map(function(x){
+    return '<div style="display:flex;justify-content:space-between;font-size:.8rem;color:#374151;padding:.35rem 0;border-bottom:1px solid #f1f5f9"><span>' + esc(br(x.data)) + ' · <strong>' + esc(x.fc) + ' bpm</strong></span><button onclick="apagarRepousoCorrida(\'' + esc(x.data) + '\')" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:.72rem">Apagar</button></div>';
+  }).join('');
+  var dif = (a.t3k!=null && b.t3k!=null) ? seg(b.t3k)-seg(a.t3k) : null;
+  el('cr-d-t3k').textContent = dif == null ? '—' : (dif<0?'−':'+') + tempo(Math.abs(dif)/60);
 };
+function teste(o){
+  o = Object.assign({}, o); if (o.t3k != null) o.t3k = tempo(o.t3k);
+  if (queda(o) != null) o.quedaFC1min = queda(o);
+  return JSON.stringify(o);
+}
 window.copiarRelatorioCorrida = function(){
   var t = nuvem().testes || {};
   var txt = 'RELATÓRIO DE CORRIDA NA ESTEIRA (Nexus) - ' + br(hoje()) + '\n\n' + diario().slice().reverse().map(function(r){
     return br(r.data) + ' | ' + nomeSessao(r.sessao) + ' | ' + resumo(r) + (zonas(r) ? ' | zonas (min): ' + zonas(r) : '') + (r.obs ? ' | ' + r.obs : '');
-  }).join('\n') + '\n\nTESTES\nInicial: ' + JSON.stringify(t.inicial || {}) + '\nFinal: ' + JSON.stringify(t.final || {});
+  }).join('\n') + '\n\nTESTES\nInicial: ' + teste(t.inicial) + '\nFinal: ' + teste(t.final) + '\n\nFC DE REPOUSO\n' + (repouso().reverse().map(function(x){ return br(x.data)+': '+x.fc+' bpm'; }).join('\n') || 'sem medições');
   var area = el('cr-relatorio'); area.value = txt; area.style.display = 'block';
   function manual(){ area.select(); status('Selecione o texto do relatório e copie.'); }
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ alert('Relatório copiado. Cole na conversa com o Claude.'); }, manual);
@@ -4040,6 +4109,7 @@ window.copiarRelatorioCorrida = function(){
 el('cr-sessao').innerHTML = '<option value="livre">Treino livre</option><option value="T1">Treino 1</option>' +
   PLANO.map(function(p){ return '<option value="' + p[0] + '">' + p[0] + ' · ' + br(p[1]).slice(0,5) + ' · ' + p[2] + '</option>'; }).join('');
 limparFormCorrida();
+el('cr-rep-data').value = hoje();
 renderCorrida();
 })();
 </script>
