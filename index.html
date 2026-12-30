@@ -15,7 +15,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-  import { getDatabase, ref, set, get, onValue, push } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
+  import { getDatabase, ref, set, get, onValue, push, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDdM1_-hStt5ZZNoaSyUsC3_yqldKRCWGs",
@@ -312,6 +312,15 @@
     }
   });
 
+  // ── CORRIDA (esteira) ── grava por item, nunca sobrescreve o no inteiro
+  window.fbCorridaSet = function(caminho, valor) { return set(ref(db, 'corrida/' + caminho), valor); };
+  window.fbCorridaRemove = function(caminho) { return remove(ref(db, 'corrida/' + caminho)); };
+  window.fbCorridaCalendario = function(data, campos) { return update(ref(db, 'checkin_parcial/' + data + '/cardio'), campos); };
+  onValue(ref(db, 'corrida'), function(snapshot) {
+    localStorage.setItem('nexus_corrida', JSON.stringify(snapshot.val() || {})); // cache de leitura
+    if (window.renderCorrida) window.renderCorrida();
+  });
+
   // Load on start
   carregarDados();
 </script>
@@ -536,6 +545,7 @@ function showTab(id, el) {
   if (id === 'historico' && window.renderHistorico) { renderHistorico(); if(window.renderCharts) renderCharts(); }
   if (id === 'graficos' && window.renderGraficos) renderGraficos();
   if (id === 'prboard' && window.renderPRBoard) renderPRBoard();
+  if (id === 'corrida' && window.renderCorrida) renderCorrida();
   if (id === 'medidas' && window.renderMedidas) renderMedidas();
   if (id === 'semana' && window.renderCalendario) renderCalendario();
   if (id === 'visao' && window.renderAgua) { renderAgua(); if(window.renderStreak) renderStreak(); }
@@ -590,6 +600,7 @@ function showTab(id, el) {
   <div class="tab" onclick="showTab('core',this)">Core</div>
   <div class="tab" onclick="showTab('semana',this)">Programação</div>
   <div class="tab" onclick="showTab('compras',this)">Lista de Compras</div>
+  <div class="tab" onclick="showTab('corrida',this)">🏃 Corrida</div>
   <div class="tab" onclick="showTab('historico',this)">Histórico</div>
   <div class="tab" onclick="showTab('graficos',this)">📊 Gráficos</div>
   <div class="tab" onclick="showTab('prboard',this)">🏆 PRs</div>
@@ -2468,6 +2479,36 @@ function showTab(id, el) {
   </div>
 </div>
 
+<div id="corrida" class="section">
+  <div class="section-content">
+    <div class="sec-header"><div class="sec-title" style="color:#fff">Corrida na Esteira</div><span class="sec-badge badge-pool">JAN 2027</span></div>
+
+    <div class="card" id="cr-form">
+      <div class="card-title">Lançar treino</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+        <label style="font-size:.68rem;color:#6b7280">Data<input type="date" id="cr-data" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label>
+        <label style="font-size:.68rem;color:#6b7280">Sessão<select id="cr-sessao" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></select></label>
+        <label style="font-size:.68rem;color:#6b7280">Tempo (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-min" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Distância (km)<input type="number" step="any" min="0" inputmode="decimal" id="cr-km" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">FC média<input type="number" step="any" min="0" inputmode="decimal" id="cr-fcm" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">FC máx.<input type="number" step="any" min="0" inputmode="decimal" id="cr-fcx" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Kcal ativas<input type="number" step="any" min="0" inputmode="decimal" id="cr-kcal" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Esforço (1-10)<input type="number" step="any" min="0" inputmode="decimal" id="cr-pse" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Leve (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-z1" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Intensivo (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-z2" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Aeróbico (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-z3" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">Anaeróbico (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-z4" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label><label style="font-size:.68rem;color:#6b7280">VO2 máx. (min)<input type="number" step="any" min="0" inputmode="decimal" id="cr-z5" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></label>
+      </div>
+      <label style="font-size:.68rem;color:#6b7280;display:block;margin:.5rem 0">Observações<textarea id="cr-obs" rows="3" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"></textarea></label>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn" onclick="salvarTreinoCorrida()">Salvar treino</button><button class="btn btn-sm" onclick="limparFormCorrida()">Limpar</button></div>
+      <div id="cr-status" style="font-size:.75rem;margin-top:.5rem;color:#374151"></div>
+    </div>
+
+    <div class="card"><div class="card-title">Plano · toque para lançar</div><div id="cr-plano"></div></div>
+    <div class="card"><div class="card-title">Diário</div><div id="cr-diario"></div></div>
+    <div class="card"><div class="card-title">Testes · 04/01 x 29/01</div>
+      <div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;font-size:.65rem;color:#6b7280"><span></span><span>Inicial</span><span>Final</span><span style="text-align:right">Dif.</span></div>
+      <div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC no fim de 4 min a 8,6</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fc86" onchange="salvarTesteCorrida('inicial','fc86',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fc86" onchange="salvarTesteCorrida('final','fc86',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fc86" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC no fim de 4 min a 10</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fc10" onchange="salvarTesteCorrida('inicial','fc10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fc10" onchange="salvarTesteCorrida('final','fc10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fc10" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>Esforço a 10 km/h</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-pse10" onchange="salvarTesteCorrida('inicial','pse10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-pse10" onchange="salvarTesteCorrida('final','pse10',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-pse10" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>Tempo nos 3 km (min decimais)</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-t3k" onchange="salvarTesteCorrida('inicial','t3k',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-t3k" onchange="salvarTesteCorrida('final','t3k',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-t3k" style="text-align:right">—</strong></div><div style="display:grid;grid-template-columns:1fr 70px 70px 55px;gap:.35rem;align-items:center;margin-bottom:.35rem;font-size:.75rem;color:#374151"><span>FC média nos 3 km</span><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-inicial-fc3k" onchange="salvarTesteCorrida('inicial','fc3k',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><input type="number" step="any" min="0" inputmode="decimal" id="cr-t-final-fc3k" onchange="salvarTesteCorrida('final','fc3k',this.value)" style="width:100%;box-sizing:border-box;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:.5rem;font-size:.85rem;color:#0f172a"><strong id="cr-d-fc3k" style="text-align:right">—</strong></div>
+      <div style="font-size:.68rem;color:#6b7280">Metas do plano: FC −5 bpm, esforço −1 ponto, 3 km −3%.</div>
+    </div>
+    <div class="card"><div class="card-title">Comparar com o Claude</div>
+      <button class="btn" onclick="copiarRelatorioCorrida()">📋 Copiar relatório</button>
+      <textarea id="cr-relatorio" rows="8" readonly style="display:none;width:100%;box-sizing:border-box;margin-top:.5rem;font-size:.7rem"></textarea>
+    </div>
+  </div>
+</div>
+
 <div id="compras" class="section">
   <div class="hero-wrap">
     <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=80" style="width:100%;height:190px;object-fit:cover;object-position:center 50%" alt="LISTA DE COMPRAS" loading="lazy">
@@ -3871,6 +3912,135 @@ initPesoDisplay();
     if (bfDisp) bfDisp.textContent = bf + '%';
     if (bfSub) bfSub.textContent = comBF.data;
   }
+})();
+</script>
+
+<script>
+// ══ CORRIDA NA ESTEIRA ══
+(function(){
+var PLANO = [
+ ['S1','2027-01-04','TESTE inicial','5 min a 8 km/h; 4 min a 8,6; 4 min a 10 (anotar FC no fim de cada); 3 min andando; 3 km no menor tempo com ritmo constante; 5 min leve','8-9 no 3 km','livre no 3 km',37,5.6],
+ ['S2','2027-01-06','Base leve','5 min a 8; 5x (4 min a 8,5 + 2 min andando a 5 com 6%); 5 min leve','3-4','115-145',40,4.9],
+ ['S3','2027-01-08','Subidas','5 min a 8; 4x (400 m andando a 5 com 12% + 400 m a 9,5); 5 min leve','5-6','130-160',39,4.3],
+ ['S4','2027-01-11','Intervalado','10 min a 8,5; 5x 3 min a 11 (rec. 2 min a 5,5); 5 min leve','7','160-170 nos tiros',38,5.3],
+ ['S5','2027-01-13','Contínuo leve','5 min a 7; 30 min a 8,5 (ajustar pela FC); 5 min leve','3-4','115-145',40,5.5],
+ ['S6','2027-01-15','Subidas','5 min a 8; 5x (400 m a 5 com 12% + 400 m a 9,5-10); 5 min leve','5-6','130-160',47,5.1],
+ ['S7','2027-01-18','Intervalado','10 min a 8,5; 4x 4 min a 11 (rec. 3 min a 6,5); 5 min leve','7','160-170 nos tiros',40,5.8],
+ ['S8','2027-01-20','Contínuo leve','5 min a 7; 33 min a 8,5 (ajustar pela FC); 5 min leve','3-4','115-145',43,6.0],
+ ['S9','2027-01-22','Subidas','5 min a 8; 6x (400 m a 5 com 12% + 400 m a 9,5-10); 5 min leve','6','130-160',54,5.9],
+ ['S10','2027-01-25','Intervalado reduzido','10 min a 8,5; 4x 3 min a 11 (rec. 2 min a 5,5); 5 min leve','6-7','160-170 nos tiros',33,4.6],
+ ['S11','2027-01-27','Regenerativo','5 min a 7; 25 min a 8,5 (ajustar pela FC); 5 min leve','3','115-140',35,4.8],
+ ['S12','2027-01-29','TESTE final','Idêntico a 04/01: mesma esteira, horário, ventilação e sequência','8-9 no 3 km','livre no 3 km',37,5.6]
+];
+var BASE = { t1:{data:'2026-12-29',sessao:'T1',min:44.33,km:5.81,fcm:140,fcx:164,kcal:529,pse:7,z1:2.33,z2:13.87,z3:13.12,z4:14.37,z5:0,
+ obs:"Aquec. 3 min 8,6 + 1 min 10 + 1 min 12. Tiros 50s/10s: 5x10, 4x11, 3x12, 2x13 km/h. 3x (400 m andando 12% + 400 m a 10). 3 min leve. Mais difícil: a progressão; resto tranquilo. 618 kcal totais; ritmo médio 7'37\"; 5 km em 38:23; cadência 122; 5421 passos."} };
+var CAMPOS = ['min','km','fcm','fcx','kcal','pse','z1','z2','z3','z4','z5'];
+var editando = null;
+function el(id){ return document.getElementById(id); }
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function nuvem(){ try { return JSON.parse(localStorage.getItem('nexus_corrida')||'{}'); } catch(e){ return {}; } }
+function diario(){
+  var d = {}, n = nuvem().diario || {}, k;
+  for (k in BASE) d[k] = BASE[k];
+  for (k in n) d[k] = n[k];
+  return Object.keys(d).map(function(id){ var r = Object.assign({}, d[id]); r.id = id; return r; })
+    .filter(function(r){ return !r.apagado; })
+    .sort(function(a,b){ return a.data < b.data ? 1 : -1; });
+}
+function br(d){ return d.split('-').reverse().join('/'); }
+function hoje(){ var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+function nomeSessao(s){ if (s==='T1') return 'Treino 1'; var p = PLANO.find(function(x){return x[0]===s;}); return p ? p[0]+' · '+p[2] : 'Treino livre'; }
+function status(msg, cor){ el('cr-status').textContent = msg; el('cr-status').style.color = cor || '#374151'; }
+function resumo(r){
+  var rot = {min:' min',km:' km',fcm:' FC méd',fcx:' FC máx',kcal:' kcal',pse:'/10 esforço'};
+  return Object.keys(rot).filter(function(k){return r[k]!=null;}).map(function(k){return r[k]+rot[k];}).join(' · ');
+}
+function zonas(r){
+  var nomes = ['Leve','Int.','Aer.','Anaer.','VO2'];
+  return ['z1','z2','z3','z4','z5'].map(function(k,i){ return r[k]!=null ? nomes[i]+' '+r[k] : null; }).filter(Boolean).join(' · ');
+}
+
+window.limparFormCorrida = function(){
+  editando = null;
+  CAMPOS.concat(['obs']).forEach(function(k){ el('cr-'+k).value = ''; });
+  el('cr-data').value = hoje(); el('cr-sessao').value = 'livre'; status('');
+};
+window.lancarSessaoCorrida = function(s){
+  limparFormCorrida(); el('cr-sessao').value = s;
+  el('cr-form').scrollIntoView({behavior:'smooth'});
+};
+window.salvarTreinoCorrida = function(){
+  var r = { data: el('cr-data').value, sessao: el('cr-sessao').value, obs: el('cr-obs').value.trim() };
+  if (!r.data) { status('Informe a data.', '#dc2626'); return; }
+  CAMPOS.forEach(function(k){ var v = el('cr-'+k).value; if (v !== '') r[k] = parseFloat(v); });
+  if (r.min == null && r.km == null) { status('Informe ao menos o tempo ou a distância.', '#dc2626'); return; }
+  if (r.pse != null && (r.pse < 1 || r.pse > 10)) { status('O esforço vai de 1 a 10.', '#dc2626'); return; }
+  if (!window.fbCorridaSet) { status('Sem conexão com o Firebase. Recarregue com internet antes de salvar.', '#dc2626'); return; }
+  var id = editando || ('r' + Date.now());
+  var envio = window.fbCorridaSet('diario/' + id, r);
+  var cal = { feito: true };
+  if (r.kcal != null) cal.kcal = r.kcal;
+  if (r.fcm != null) cal.fc = r.fcm;
+  var envioCal = window.fbCorridaCalendario(r.data, cal);
+  limparFormCorrida();
+  status('Enviando... aguarde a confirmação.');
+  Promise.all([envio, envioCal]).then(function(){ status('✅ Salvo no Firebase.', '#15803d'); })
+    .catch(function(e){ status('⚠️ Erro ao salvar: ' + e.message, '#dc2626'); });
+};
+window.editarTreinoCorrida = function(id){
+  var r = diario().find(function(x){return x.id===id;}); if (!r) return;
+  limparFormCorrida(); editando = id;
+  CAMPOS.forEach(function(k){ if (r[k]!=null) el('cr-'+k).value = r[k]; });
+  el('cr-data').value = r.data; el('cr-sessao').value = r.sessao; el('cr-obs').value = r.obs || '';
+  status('Editando o treino de ' + br(r.data) + '.');
+  el('cr-form').scrollIntoView({behavior:'smooth'});
+};
+window.apagarTreinoCorrida = function(id){
+  if (!window.fbCorridaSet || !confirm('Apagar este treino do diário? A marcação no calendário continua.')) return;
+  var envio = BASE[id] ? window.fbCorridaSet('diario/' + id, {apagado:true, data:BASE[id].data}) : window.fbCorridaRemove('diario/' + id);
+  envio.catch(function(e){ alert('Erro ao apagar: ' + e.message); });
+};
+window.salvarTesteCorrida = function(quando, campo, valor){
+  if (!window.fbCorridaSet) { alert('Sem conexão com o Firebase.'); return; }
+  var caminho = 'testes/' + quando + '/' + campo;
+  (valor === '' ? window.fbCorridaRemove(caminho) : window.fbCorridaSet(caminho, parseFloat(valor)))
+    .catch(function(e){ alert('Erro ao salvar teste: ' + e.message); });
+};
+window.renderCorrida = function(){
+  if (!el('cr-plano')) return;
+  var lista = diario(), feitos = {};
+  lista.forEach(function(r){ feitos[r.sessao] = true; });
+  el('cr-plano').innerHTML = PLANO.map(function(p){
+    return '<div onclick="lancarSessaoCorrida(\'' + p[0] + '\')" style="cursor:pointer;border-bottom:1px solid #f1f5f9;padding:.55rem 0;font-size:.8rem;color:#374151">' +
+      '<strong>' + (feitos[p[0]]?'✅ ':'⬜ ') + br(p[1]) + ' · ' + p[2] + '</strong><div>' + esc(p[3]) + '</div>' +
+      '<div style="font-size:.68rem;color:#6b7280">Esforço ' + p[4] + ' · FC ' + p[5] + ' · ~' + p[6] + ' min · ~' + p[7] + ' km</div></div>';
+  }).join('');
+  el('cr-diario').innerHTML = lista.length ? lista.map(function(r){
+    return '<div style="border-bottom:1px solid #f1f5f9;padding:.55rem 0;font-size:.8rem;color:#374151"><strong>' + br(r.data) + ' · ' + esc(nomeSessao(r.sessao)) + '</strong>' +
+      '<div>' + esc(resumo(r)) + '</div><div style="font-size:.7rem;color:#6b7280">' + esc(zonas(r)) + '</div><div style="font-size:.7rem;color:#6b7280">' + esc(r.obs) + '</div>' +
+      '<button onclick="editarTreinoCorrida(\'' + esc(r.id) + '\')" style="background:none;border:none;color:#0284c7;cursor:pointer;font-size:.72rem;padding:.2rem .6rem .2rem 0">Editar</button>' +
+      '<button onclick="apagarTreinoCorrida(\'' + esc(r.id) + '\')" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:.72rem">Apagar</button></div>';
+  }).join('') : '<div style="font-size:.8rem;color:#6b7280">Sem treinos.</div>';
+  var t = nuvem().testes || {}, a = t.inicial || {}, b = t.final || {};
+  ['fc86','fc10','pse10','t3k','fc3k'].forEach(function(k){
+    [['inicial',a],['final',b]].forEach(function(q){ var i = el('cr-t-'+q[0]+'-'+k); if (document.activeElement !== i) i.value = q[1][k] != null ? q[1][k] : ''; });
+    el('cr-d-'+k).textContent = (a[k]!=null && b[k]!=null) ? String(Math.round((b[k]-a[k])*100)/100) : '—';
+  });
+};
+window.copiarRelatorioCorrida = function(){
+  var t = nuvem().testes || {};
+  var txt = 'RELATÓRIO DE CORRIDA NA ESTEIRA (Nexus) - ' + br(hoje()) + '\n\n' + diario().slice().reverse().map(function(r){
+    return br(r.data) + ' | ' + nomeSessao(r.sessao) + ' | ' + resumo(r) + (zonas(r) ? ' | zonas (min): ' + zonas(r) : '') + (r.obs ? ' | ' + r.obs : '');
+  }).join('\n') + '\n\nTESTES\nInicial: ' + JSON.stringify(t.inicial || {}) + '\nFinal: ' + JSON.stringify(t.final || {});
+  var area = el('cr-relatorio'); area.value = txt; area.style.display = 'block';
+  function manual(){ area.select(); status('Selecione o texto do relatório e copie.'); }
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ alert('Relatório copiado. Cole na conversa com o Claude.'); }, manual);
+  else manual();
+};
+el('cr-sessao').innerHTML = '<option value="livre">Treino livre</option><option value="T1">Treino 1</option>' +
+  PLANO.map(function(p){ return '<option value="' + p[0] + '">' + p[0] + ' · ' + br(p[1]).slice(0,5) + ' · ' + p[2] + '</option>'; }).join('');
+limparFormCorrida();
+renderCorrida();
 })();
 </script>
 
