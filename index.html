@@ -3121,13 +3121,19 @@ function logCarga(ex, numSeries) {
     var carga = document.getElementById('s' + i + '-carga-' + ex);
     var reps = document.getElementById('s' + i + '-reps-' + ex);
     var perc = document.getElementById('perc-' + ex + '-s' + i);
-    if (carga && reps && (carga.value || reps.value)) {
-      series.push({
+    var dropCarga = document.getElementById('s' + i + '-drop-carga-' + ex);
+    var dropReps = document.getElementById('s' + i + '-drop-reps-' + ex);
+    var temDrop = (dropCarga && dropCarga.value) || (dropReps && dropReps.value);
+    if (carga && reps && (carga.value || reps.value || temDrop)) {
+      var item = {
         serie: i,
         carga: carga.value ? parseFloat(carga.value) : null,
         reps: reps.value ? parseInt(reps.value) : null,
         perc: perc ? perc.value : ''
-      });
+      };
+      if (dropCarga && dropCarga.value) item.drop_carga = parseFloat(dropCarga.value);
+      if (dropReps && dropReps.value) item.drop_reps = parseInt(dropReps.value);
+      series.push(item);
     }
   }
   if (series.length === 0) { alert('Preencha pelo menos uma serie.'); return; }
@@ -3141,8 +3147,12 @@ function logCarga(ex, numSeries) {
     var c = document.getElementById('s' + j + '-carga-' + ex);
     var r = document.getElementById('s' + j + '-reps-' + ex);
     var p = document.getElementById('perc-' + ex + '-s' + j);
+    var dc = document.getElementById('s' + j + '-drop-carga-' + ex);
+    var dr = document.getElementById('s' + j + '-drop-reps-' + ex);
     if (c) c.value = '';
     if (r) r.value = '';
+    if (dc) dc.value = '';
+    if (dr) dr.value = '';
     if (p) { p.value = ''; p.style.borderColor = ''; p.style.color = ''; }
   }
 }
@@ -3159,12 +3169,18 @@ function renderCargaHist(ex) {
     if (s.carga) txt += s.carga + 'kg';
     if (s.carga && s.reps) txt += ' × ';
     if (s.reps) txt += s.reps + ' reps';
+    if (s.drop_carga || s.drop_reps) {
+      txt += ' ↓ ';
+      if (s.drop_carga) txt += s.drop_carga + 'kg';
+      if (s.drop_carga && s.drop_reps) txt += ' × ';
+      if (s.drop_reps) txt += s.drop_reps + ' reps';
+    }
     if (s.perc) txt += ' ' + PERC_EMOJI[s.perc];
     return txt;
   }).join(' | ');
   var pr = 0;
   hist.forEach(function(h) { h.series.forEach(function(s) { if (s.carga && s.carga > pr) pr = s.carga; }); });
-  var vol = ultimo.series.reduce(function(acc, s) { return acc + (s.carga||0) * (s.reps||0); }, 0);
+  var vol = ultimo.series.reduce(function(acc, s) { return acc + (s.carga||0) * (s.reps||0) + (s.drop_carga||0) * (s.drop_reps||0); }, 0);
   el.innerHTML = '<span style="color:#0284c7">Ultima sessao (' + ultimo.data + '):</span> ' + seriesTxt + '<br><span style="color:#6b7280">Volume: ' + vol.toFixed(0) + ' kg | PR: ' + pr + ' kg</span>';
 }
 
@@ -3385,7 +3401,9 @@ function exportarBackup() {
       try { cargas[ex] = JSON.parse(localStorage.getItem(k)); } catch(e) {}
     }
   }
-  var payload = JSON.stringify({ versao: '2.0', exportado_em: new Date().toISOString(), registros: registros, cargas: cargas, checkin_parcial: JSON.parse(localStorage.getItem('checkin_parcial') || '{}') }, null, 2);
+  var corridaBk = {};
+  try { corridaBk = JSON.parse(localStorage.getItem('nexus_corrida') || '{}') || {}; } catch(e) {}
+  var payload = JSON.stringify({ versao: '2.1', exportado_em: new Date().toISOString(), registros: registros, cargas: cargas, checkin_parcial: JSON.parse(localStorage.getItem('checkin_parcial') || '{}'), corrida: corridaBk }, null, 2);
   var blob = new Blob([payload], { type: 'application/json' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -3406,8 +3424,16 @@ function importarBackup(event) {
       var merged = existentes.concat(novos).sort(function(a,b) { return b.ts - a.ts; });
       saveRegistros(merged);
       if (data.cargas) { Object.keys(data.cargas).forEach(function(ex) { localStorage.setItem('carga_' + ex, JSON.stringify(data.cargas[ex])); }); }
+      var corridaNovos = 0;
+      if (data.corrida && typeof data.corrida === 'object' && window.fbCorridaSet) {
+        var atualC = {};
+        try { atualC = JSON.parse(localStorage.getItem('nexus_corrida') || '{}') || {}; } catch(e2) {}
+        Object.keys(data.corrida).forEach(function(k) {
+          if (atualC[k] === undefined || atualC[k] === null) { window.fbCorridaSet(k, data.corrida[k]); corridaNovos++; }
+        });
+      }
       renderHistorico();
-      alert(novos.length + ' novo(s) registro(s) importado(s).');
+      alert(novos.length + ' novo(s) registro(s) importado(s)' + (corridaNovos ? ' e ' + corridaNovos + ' item(ns) de corrida restaurado(s) no Firebase.' : '.'));
     } catch(e) { alert('Erro ao ler arquivo.'); }
   };
   reader.readAsText(file); event.target.value = '';
